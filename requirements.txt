@@ -1,3 +1,5 @@
-streamlit 
-google-generativeai
+streamlit
 python-dotenv
+groq
+pandas
+openpyxl
