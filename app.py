@@ -4,10 +4,8 @@ import os
 import pandas as pd
 from groq import Groq
 
-# Load env variables
 load_dotenv()
 
-# Initialize Groq client
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 default_sql_prompt = """
@@ -44,7 +42,6 @@ Rules:
 - Use clean, standard SQL syntax.
 """
 
-# ✅ Detect whether user query is SQL-related
 def is_sql_related(question):
     keywords = [
         "sql", "table", "database", "records", "rows", "columns", "select",
@@ -78,7 +75,6 @@ def explain_sql(query):
     return response.choices[0].message.content.strip()
 
 
-# -------- Streamlit UI -------- #
 st.set_page_config(page_title="AI SQL Generator", layout="centered")
 st.title("🤖 AI SQL Query Generator")
 
@@ -90,7 +86,6 @@ if st.button("Generate SQL"):
         st.warning("Please enter a question.")
         st.stop()
 
-    # ✅ Check SQL relevance first
     if not is_sql_related(question):
         st.error("❌ Question not related to SQL.")
         st.stop()
